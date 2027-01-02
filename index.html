@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RoboLab Workbench — Hands-On Robotics Trainer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>RoboLab Workbench</h1>
+      <p class="subtitle">Train on a robot part, then fix it with your own hands.</p>
+    </div>
+    <nav class="module-tabs" aria-label="Robotics Modules">
+      <button class="tab active" data-module="motor">1. DC Motor & PWM</button>
+      <button class="tab" data-module="sensor">2. Ultrasonic Sensor</button>
+      <button class="tab" data-module="arm">3. Servo Robot Arm</button>
+    </nav>
+  </header>
+
+  <main class="workbench">
+    <!-- LEFT: Interactive Training & Live Blueprint -->
+    <section class="panel left-panel">
+      <div class="badge" id="step-badge">Phase 1: Basic Training</div>
+      <h2 id="module-title">DC Motor & PWM Speed Control</h2>
+      <p id="training-text" class="desc"></p>
+
+      <div class="card concept-card">
+        <h3>Key Formula / Concept</h3>
+        <code id="formula-box"></code>
+      </div>
+
+      <div class="card job-card">
+        <h3>Practical Repair Job</h3>
+        <p id="job-description"></p>
+        <div class="status-pill" id="job-status">Status: Broken — Inspect & Repair</div>
+      </div>
+
+      <div class="hint-row">
+        <button id="hint-btn" class="btn secondary">Show Hint</button>
+        <button id="reset-btn" class="btn secondary">Reset Module</button>
+      </div>
+      <p id="hint-text" class="hint hidden"></p>
+    </section>
+
+    <!-- RIGHT: Hands-On Interactive Simulator & Tools -->
+    <section class="panel right-panel">
+      <div class="canvas-wrap">
+        <canvas id="sim-canvas" width="540" height="300"></canvas>
+      </div>
+
+      <div class="controls" id="controls-area"></div>
+
+      <div class="readout-grid">
+        <div class="readout">
+          <span class="label">Measured Output</span>
+          <strong id="readout-1">--</strong>
+        </div>
+        <div class="readout">
+          <span class="label">Target Spec</span>
+          <strong id="readout-2">--</strong>
+        </div>
+        <div class="readout">
+          <span class="label">Circuit Health</span>
+          <strong id="readout-3">--</strong>
+        </div>
+      </div>
+
+      <button id="verify-btn" class="btn primary">Run Diagnostic & Test Repair</button>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
